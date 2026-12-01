@@ -8,12 +8,6 @@ do
   vim.keymap.set('n', '<leader>bg', function() Snacks.picker.grep_buffers({ focus = 'input', finder = snacks.buffer_grep() }) end, { desc = '[b]uffer [g]rep' })
   vim.keymap.set('n', '<leader>bm', function() Snacks.picker.marks({ finder = snacks.buffer_marks, transform = function(item) return snacks.person_marks(item) end }) end, { desc = '[b]uffer [m]arks' })
 
-  -- <leader>w
-  vim.keymap.set('n', '<leader>we', function() Snacks.picker.explorer({ finder = snacks.explorer_buffers('window') }) end, { desc = '[w]indows [e]xplore' })
-  vim.keymap.set('n', '<leader>wf', function() Snacks.picker.buffers({ finder = snacks.window_files }) end, { desc = '[w]indows [f]ind' })
-  vim.keymap.set('n', '<leader>wg', function() Snacks.picker.grep_buffers({ focus = 'input', finder = snacks.window_grep }) end, { desc = '[w]indows [g]rep visible buffers' })
-  vim.keymap.set('n', '<leader>wm', function() Snacks.picker.marks({ finder = snacks.window_marks, transform = function(item) return snacks.person_marks(item) end }) end, { desc = '[w]indows [m]arks' })
-
   -- <leader>j
   vim.keymap.set('n', '<leader>je', function() Snacks.picker.explorer({ finder = snacks.explorer_buffers('jumble') }) end, { desc = '[j]umble [e]xplore' })
   vim.keymap.set('n', '<leader>jf', function() Snacks.picker.buffers() end, { desc = '[j]umble [f]ind' })

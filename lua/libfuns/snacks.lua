@@ -78,35 +78,85 @@ do
       end
 
       local files = {}
+      local unnamed = {}
       for buf in pairs(allowed) do
         local file = vim.api.nvim_buf_get_name(buf)
-        if file ~= '' and vim.bo[buf].buftype == '' and vim.uv.fs_stat(file) then
+        if file == '' and vim.bo[buf].buftype == '' then
+          unnamed[#unnamed + 1] = buf
+        elseif file ~= '' and vim.bo[buf].buftype == '' and vim.uv.fs_stat(file) then
           files[vim.fs.normalize(file)] = true
         end
       end
+      table.sort(unnamed)
 
       local tree = require('snacks.explorer.tree')
       for file in pairs(files) do
         tree:open(file)
       end
       local finder = require('snacks.picker.source.explorer').explorer(opts, ctx)
+      local cwd = vim.fs.normalize(ctx.filter.cwd):gsub('/+$', '')
       return function(cb)
+        local items = {}
+        local root
         finder(function(item)
           local file = vim.fs.normalize(item.file)
+          if item.dir and file:gsub('/+$', '') == cwd then
+            root = item
+          end
           if files[file] then
-            cb(item)
+            items[#items + 1] = item
             return
           end
           if item.dir then
             local prefix = file:gsub('/+$', '') .. '/'
             for target in pairs(files) do
               if target:sub(1, #prefix) == prefix then
-                cb(item)
+                items[#items + 1] = item
                 return
               end
             end
           end
         end)
+        if #unnamed > 0 and root and ctx.filter:is_empty() then
+          local root_at
+          for i, item in ipairs(items) do
+            if item == root then
+              root_at = i
+              break
+            end
+          end
+          if not root_at then
+            table.insert(items, 1, root)
+            root_at = 1
+          end
+          for i, buf in ipairs(unnamed) do
+            local label = #unnamed == 1 and '[No Name]' or ('[No Name] #' .. buf)
+            table.insert(items, root_at + i, {
+              buf = buf,
+              file = label,
+              text = label,
+              dir = false,
+              parent = root,
+              type = 'file',
+            })
+          end
+          local seen = 0
+          local kids = 0
+          for _, item in ipairs(items) do
+            if item.parent == root then
+              kids = kids + 1
+            end
+          end
+          for _, item in ipairs(items) do
+            if item.parent == root then
+              seen = seen + 1
+              item.last = seen == kids
+            end
+          end
+        end
+        for _, item in ipairs(items) do
+          cb(item)
+        end
       end
     end
   end
