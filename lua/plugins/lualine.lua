@@ -47,12 +47,12 @@ do
       lualine_z = {},
     },
     sections = {
-      lualine_a = { 'mode', 'searchcount', 'selectioncount', },
+      lualine_a = { 'mode', 'searchcount', 'selectioncount', 'progress' },
       lualine_b = { 'branch', },
       lualine_c = {},
       lualine_x = {},
       lualine_y = { 'lsp_status', },
-      lualine_z = { current_date, },
+      lualine_z = { 'filetype', current_date, },
     },
   }
 end
