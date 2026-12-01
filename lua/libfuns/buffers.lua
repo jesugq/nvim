@@ -57,5 +57,16 @@ do
     vim.api.nvim_set_option_value('relativenumber', not vim.wo[win].relativenumber, { win = win })
   end
 
+  FUNCTION.buffer_save_as = function()
+    Snacks.input({ prompt = 'save as:', default = vim.fn.expand('%') }, function(value)
+      value = vim.trim(value or '')
+      if value == '' then
+        return
+      end
+
+      vim.cmd.saveas({ args = { value } })
+    end)
+  end
+
   return FUNCTION
 end
