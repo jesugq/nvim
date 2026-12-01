@@ -68,5 +68,64 @@ do
     end)
   end
 
+  FUNCTION.buffer_filetype = function()
+    local saved_completeopt = vim.o.completeopt
+    vim.o.completeopt = 'menuone,noselect,noinsert'
+
+    local win = Snacks.input({ prompt = 'filetype:', completion = 'filetype' }, function(value)
+      vim.o.completeopt = saved_completeopt
+      value = vim.trim(value or '')
+      if value == '' then
+        return
+      end
+
+      vim.bo.filetype = value
+    end)
+
+    local function show_matches()
+      if not win:valid() or vim.api.nvim_get_current_buf() ~= win.buf or vim.fn.mode() ~= 'i' then
+        return
+      end
+
+      local text = win:text()
+      if text == '' then
+        return
+      end
+
+      local info = vim.fn.complete_info({ 'selected', 'items' })
+      if info.selected ~= -1 and info.items[info.selected + 1] and info.items[info.selected + 1].word == text then
+        return
+      end
+
+      local items = vim.fn.getcompletion(text, 'filetype')
+      if #items == 0 then
+        return
+      end
+
+      vim.fn.complete(1, items)
+    end
+
+    vim.api.nvim_create_autocmd('TextChangedI', {
+      buffer = win.buf,
+      callback = function()
+        vim.schedule(show_matches)
+      end,
+    })
+
+    vim.keymap.set({ 'i', 'n' }, '<CR>', function()
+      if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ 'selected' }).selected ~= -1 then
+        vim.schedule(function()
+          if win:valid() then
+            win:execute('confirm')
+          end
+        end)
+        return '<C-y>'
+      end
+
+      win:execute('confirm')
+      return ''
+    end, { buffer = win.buf, expr = true, nowait = true })
+  end
+
   return FUNCTION
 end
