@@ -49,6 +49,8 @@ do
 
   -- languages
   require('autocfg.markdown')
+  require('plugins.markdown-table-mode')
+  require('keymaps.markdown-table-mode')
 
   -- interface
   require('plugins.gruvbox-material')
