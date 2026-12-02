@@ -7,7 +7,7 @@ do
       vim.opt.tabstop = 2
       vim.opt.softtabstop = 2
 
-      vim.wo.foldlevel = 0
+      vim.wo.foldlevel = 99
       vim.opt.conceallevel = 0
       vim.wo.foldmethod = 'expr'
       vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
