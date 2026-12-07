@@ -3,7 +3,7 @@ do
   -- settings
   require('configs.startup')
   require('configs.warning')
-  require('autocfg.focused')
+  require('autocmd.focused')
   require('keymaps.buffers')
   require('keymaps.windows')
   require('keymaps.jumbles')
@@ -23,7 +23,7 @@ do
   -- lsp ordered
   require('plugins.mason')
   require('plugins.nvim-lspconfig')
-  require('autocfg.nvim-lspconfig')
+  require('autocmd.nvim-lspconfig')
   require('plugins.mason-lspconfig')
   require('plugins.mason-tool-installer')
   require('lspconf.lua-ls')
@@ -32,7 +32,7 @@ do
   -- ts ordered
   require('plugins.treesitter-parser-registry')
   require('plugins.nvim-treesitter')
-  require('autocfg.nvim-treesitter')
+  require('autocmd.nvim-treesitter')
 
   -- cmp ordered
   require('plugins.cmp-buffer')
@@ -48,7 +48,7 @@ do
   require('keymaps.auto-session')
 
   -- languages
-  require('autocfg.markdown')
+  require('autocmd.markdown')
   require('plugins.markdown-table-mode')
   require('keymaps.markdown-table-mode')
 
@@ -57,19 +57,21 @@ do
   require('plugins.lualine')
   require('plugins.gitsigns')
   require('plugins.zen-mode')
-  require('autocfg.zen-mode')
+  require('autocmd.zen-mode')
   require('keymaps.zen-mode')
 
   -- animation
   require('plugins.dashboard')
-  require('autocfg.dashboard')
+  require('autocmd.dashboard')
   require('keymaps.dashboard')
   require('plugins.tiny-glimmer')
 
   -- integration
   require('plugins.which-key')
   require('keymaps.which-key')
-  -- require('plugins.faster')
+  require('plugins.faster')
+  require('autocmd.faster')
   require('plugins.paperplanes')
   require('plugins.image')
+  require('autocmd.image')
 end
