@@ -12,7 +12,7 @@ do
       { '<leader>g', group = '[g]lue' },
       { '<leader>h', group = '[h]unk' },
       { '<leader>H', group = '[H]unk' },
-      { '<leader>m', group = '[m]emory' },
+      { '<leader>m', group = '[m]anage' },
       { '<leader>j', group = '[j]umble' },
       { '<leader>o', group = '[o]rigin' },
       { '<leader>q', group = '[q]uarry' },

@@ -11,7 +11,7 @@ do
   require('keymaps.venture')
   require('keymaps.harvest')
   require('keymaps.breaker')
-  require('keymaps.memoram')
+  require('keymaps.manager')
 
   -- packs ordered
   require('plugins.nvim-web-devicons')
