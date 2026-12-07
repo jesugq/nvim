@@ -10,6 +10,10 @@ do
       always_divide_middle = true,
       globalstatus = true,
       theme = 'gruvbox-material',
+      disabled_filetypes = {
+        statusline = { 'image_nvim' },
+        winbar = { 'image_nvim' },
+      },
     },
     winbar = {
       lualine_a = { 'filename',  },
