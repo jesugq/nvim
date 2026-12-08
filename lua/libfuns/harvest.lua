@@ -4,6 +4,8 @@ do
   local last_base
   local last_commit
   local last_diff
+  local checkout_diff
+  local open_checkout
 
   local function git_lines(args)
     local cmd = { 'git' }
@@ -24,22 +26,13 @@ do
     })
   end
 
-  local function compare_view(lines, base, commit)
-    local view = {
-      'base ' .. base,
-      'commit ' .. commit,
-      '',
-    }
-    vim.list_extend(view, lines)
-    return view
-  end
-
   local function show_diff(lines, base, commit)
     last_base = base
     last_commit = commit
     last_diff = vim.deepcopy(lines)
-    vim.cmd('enew')
-    vim.api.nvim_buf_set_lines(0, 0, -1, false, compare_view(lines, base, commit))
+    if open_checkout(lines, checkout_diff(commit)) == nil then
+      return
+    end
     vim.bo.filetype = 'diff'
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
   end
@@ -280,8 +273,8 @@ do
   end
 
   -- Pickers keep a checkout only when it is a listed file buffer whose name
-  -- exists on disk. The commit is part of the filename so a harvest buffer
-  -- stays distinct from the working-tree file venture opens.
+  -- exists on disk. Harvest writes under .harvest so that path stays distinct
+  -- from the working-tree file venture opens.
   local harvest_excluded = false
 
   local function ignore_harvest_dir()
@@ -325,30 +318,36 @@ do
     return safe
   end
 
-  local function checkout_file(commit, gitpath, listing)
+  local function harvest_pair_dir(commit)
     local root = git_toplevel() or vim.fs.normalize(vim.fn.getcwd())
-    local base = vim.fs.normalize(vim.fs.joinpath(root, '.harvest'))
-    local prefix = safe_commit(commit)
-    local rel = (gitpath or ''):gsub('\\', '/'):gsub('^/+', ''):gsub('/+$', '')
-    local dir, name
-    if listing or rel == '' then
-      dir = rel
-      name = prefix .. ':.listing'
-    else
-      dir = vim.fs.dirname(rel)
-      if dir == '.' then
-        dir = ''
-      end
-      name = prefix .. ':' .. vim.fs.basename(rel)
-    end
+    local harvest = vim.fs.normalize(vim.fs.joinpath(root, '.harvest'))
+    local left = last_base and safe_commit(last_base) or 'checkout'
+    local right = safe_commit(commit)
+    return vim.fs.normalize(vim.fs.joinpath(harvest, left, right))
+  end
 
-    local full = dir == '' and vim.fs.joinpath(base, name) or vim.fs.joinpath(base, dir, name)
+  local function checkout_under(pair, rel)
+    local full = rel == '' and pair or vim.fs.joinpath(pair, rel)
     full = vim.fs.normalize(full)
-    local parent = base .. '/'
-    if full ~= base and full:sub(1, #parent) ~= parent then
-      return vim.fs.normalize(vim.fs.joinpath(base, prefix .. ':.listing'))
+    local parent = pair .. '/'
+    if full ~= pair and full:sub(1, #parent) ~= parent then
+      return vim.fs.normalize(vim.fs.joinpath(pair, 'changes.listing'))
     end
     return full
+  end
+
+  checkout_diff = function(commit)
+    return checkout_under(harvest_pair_dir(commit), 'changes.diff')
+  end
+
+  local function checkout_file(commit, gitpath, listing)
+    local pair = harvest_pair_dir(commit)
+    local rel = (gitpath or ''):gsub('\\', '/'):gsub('^/+', ''):gsub('/+$', '')
+    if listing or rel == '' then
+      local name = 'changes.listing'
+      return checkout_under(pair, rel == '' and name or (rel .. '/' .. name))
+    end
+    return checkout_under(pair, rel)
   end
 
   local function checkout_buffer(path)
@@ -381,7 +380,7 @@ do
 
   -- Returns true when an already loaded checkout was refocused and its text
   -- was left in place. Returns nil when the checkout could not be opened.
-  local function open_checkout(lines, path)
+  open_checkout = function(lines, path)
     if #lines == 0 then
       lines = { '' }
     end
@@ -501,6 +500,7 @@ do
 
   FUNCTION.hunk_assign = function(default)
     ask_ref('Commit', default, function(commit)
+      last_base = nil
       last_commit = commit
     end)
   end
@@ -547,8 +547,9 @@ do
       lines = { '' }
     end
 
-    vim.cmd('enew')
-    vim.api.nvim_buf_set_lines(0, 0, -1, false, compare_view(lines, last_base, last_commit))
+    if open_checkout(lines, checkout_diff(last_commit)) == nil then
+      return
+    end
     vim.bo.filetype = 'diff'
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
   end
