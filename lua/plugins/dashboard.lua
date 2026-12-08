@@ -59,7 +59,7 @@ do
           desc = ' Cool afk animation ',
           group = 'Function',
           action = function()
-            vim.fn.system('tmux new-window -n afk -- "$HOME/.script/afk"')
+            vim.fn.system('tmux new-window -n afk -- "$HOME/.script/afk.py"')
           end,
           key = 'A',
         },
