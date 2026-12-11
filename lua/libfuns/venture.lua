@@ -102,7 +102,8 @@ do
       return
     end
 
-    open_path(info)
+    local path = parse_path(info)
+    open_path(path)
   end
 
   FUNCTION.view_line = function()

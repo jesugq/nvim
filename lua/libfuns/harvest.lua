@@ -515,7 +515,8 @@ do
       return
     end
 
-    open_kind(git_path(info))
+    local raw = parse_path(info)
+    open_kind(git_path(raw))
   end
 
   FUNCTION.hunk_line = function()
