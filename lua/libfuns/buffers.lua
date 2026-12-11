@@ -23,8 +23,16 @@ do
   end
 
   FUNCTION.buffer_new = function()
-    vim.cmd('enew')
-    vim.api.nvim_buf_set_lines(0, 0, -1, false, clipboard_lines())
+    Snacks.input({ prompt = 'buffer name:' }, function(value)
+      value = vim.trim(value or '')
+      if value == '' then
+        return
+      end
+
+      vim.cmd('enew')
+      vim.cmd.file({ args = { value } })
+      vim.api.nvim_buf_set_lines(0, 0, -1, false, clipboard_lines())
+    end)
   end
 
   FUNCTION.buffer_wrap = function()
