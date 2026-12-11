@@ -7,17 +7,14 @@ do
     icons = { mappings = true, },
     spec = {
       { '<leader>b', group = '[b]uffer' },
-      { '<leader>c', group = '[c]ontext' },
-      { '<leader>C', group = '[C]ontext' },
+      { '<leader>c', group = '[c]opy' },
       { '<leader>g', group = '[g]lue' },
       { '<leader>h', group = '[h]unk' },
-      { '<leader>H', group = '[H]unk' },
       { '<leader>m', group = '[m]anage' },
       { '<leader>j', group = '[j]umble' },
       { '<leader>o', group = '[o]rigin' },
-      { '<leader>q', group = '[q]uarry' },
-      { '<leader>v', group = '[v]enture' },
-      { '<leader>V', group = '[V]enture' },
+      { '<leader>q', group = '[q]uit' },
+      { '<leader>v', group = '[v]iew' },
     },
   }
 end

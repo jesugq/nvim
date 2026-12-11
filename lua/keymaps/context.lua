@@ -2,20 +2,16 @@ do
   local context = require('libfuns.context')
 
   -- <leader>c
-  vim.keymap.set('n', '<leader>cd', function() context.copy_directory('r') end, { desc = '[c]ontext [d]irectory' })
-  vim.keymap.set('n', '<leader>cf', function() context.copy_filename('r') end, { desc = '[c]ontext [f]ilename' })
-  vim.keymap.set('n', '<leader>ct', function() context.copy_filename('p') end, { desc = '[c]ontext [t]his' })
-  vim.keymap.set('n', '<leader>cl', function() context.copy_line('r') end, { desc = '[c]ontext [l]ine' })
-  vim.keymap.set('x', '<leader>cl', function() context.copy_visual_line('r') end, { desc = '[c]ontext [l]ines' })
-  vim.keymap.set('n', '<leader>cD', 'ggVGD', { desc = '[c]ontext [D]elete' })
-  vim.keymap.set('n', '<leader>cY', 'ggVGY', { desc = '[c]ontext [Y]ank' })
-
-  -- <leader>C
-  vim.keymap.set('n', '<leader>Cd', function() context.copy_directory('a') end, { desc = '[C]ontext [d]irectory' })
-  vim.keymap.set('n', '<leader>Cf', function() context.copy_filename('a') end, { desc = '[C]ontext [f]ilename' })
-  vim.keymap.set('n', '<leader>Ct', function() context.copy_filename('e') end, { desc = '[C]ontext [T]his' })
-  vim.keymap.set('n', '<leader>Cl', function() context.copy_line('a') end, { desc = '[C]ontext [l]ine' })
-  vim.keymap.set('x', '<leader>Cl', function() context.copy_visual_line('a') end, { desc = '[C]ontext [l]ines' })
-  vim.keymap.set('n', '<leader>CD', 'ggVGD', { desc = '[C]ontext [D]elete' })
-  vim.keymap.set('n', '<leader>CY', 'ggVGY', { desc = '[C]ontext [Y]ank' })
+  vim.keymap.set('n', '<leader>cw', function() context.copy_directory('r') end, { desc = '[c]opy [w]orking directory relative' })
+  vim.keymap.set('n', '<leader>cW', function() context.copy_directory('a') end, { desc = '[c]opy [w]orking directory absolute' })
+  vim.keymap.set('n', '<leader>cf', function() context.copy_filename('r') end, { desc = '[c]opy [f]ilename relative' })
+  vim.keymap.set('n', '<leader>cF', function() context.copy_filename('a') end, { desc = '[c]opy [f]ilename absolute' })
+  vim.keymap.set('n', '<leader>ct', function() context.copy_filename('p') end, { desc = '[c]opy [t]his present' })
+  vim.keymap.set('n', '<leader>cT', function() context.copy_filename('e') end, { desc = '[C]opy [T]his explicit' })
+  vim.keymap.set('n', '<leader>cl', function() context.copy_line('r') end, { desc = '[c]opy [l]ine relative' })
+  vim.keymap.set('x', '<leader>cl', function() context.copy_visual_line('r') end, { desc = '[c]opy [l]ines relative' })
+  vim.keymap.set('n', '<leader>cL', function() context.copy_line('a') end, { desc = '[c]opy [L]ine absolute' })
+  vim.keymap.set('x', '<leader>cL', function() context.copy_visual_line('a') end, { desc = '[c]opy [L]ines absolute' })
+  vim.keymap.set('n', '<leader>cdd', 'ggVGD', { desc = '[c]opy [d]elete [d]elete' })
+  vim.keymap.set('n', '<leader>cyy', 'ggVGY', { desc = '[c]opy [y]ank [y]ank' })
 end
