@@ -8,6 +8,4 @@ do
   vim.keymap.set('n', '<leader>hC', function() harvest.hunk_compare('origin/') end, { desc = '[h]unk [C]ompare origin' })
   vim.keymap.set('n', '<leader>hf', function() harvest.hunk_filename() end, { desc = '[h]unk [f]ilename' })
   vim.keymap.set('n', '<leader>hl', function() harvest.hunk_line() end, { desc = '[h]unk [l]ine' })
-  vim.keymap.set('n', '<leader>hdd', function() harvest.hunk_dd() end, { desc = '[h]unk [d]elete [d]elete' })
-  vim.keymap.set('n', '<leader>hyy', function() harvest.hunk_yy() end, { desc = '[h]unk [y]ank [y]ank' })
 end

@@ -87,7 +87,8 @@ do
       return
     end
 
-    local resolved = resolve_path(info)
+    local path = parse_path(info)
+    local resolved = resolve_path(path)
     if not vim.uv.fs_stat(resolved) then
       FUNCTION.view_notify('Not found: ' .. resolved, vim.log.levels.WARN)
       return
@@ -116,29 +117,7 @@ do
     open_path(path, start_line, end_line)
   end
 
-  FUNCTION.view_visual_line = FUNCTION.view_line
-
-  local function clipboard_lines()
-    local lines = vim.fn.getreg('+', 1, true)
-    if type(lines) ~= 'table' or #lines == 0 then
-      lines = vim.fn.getreg('"', 1, true)
-    end
-
-    if type(lines) ~= 'table' or #lines == 0 then
-      return { '' }
-    end
-
-    return lines
-  end
-
-  FUNCTION.view_dd = function()
-    vim.cmd('enew')
-  end
-
-  FUNCTION.view_yy = function()
-    vim.cmd('enew')
-    vim.api.nvim_buf_set_lines(0, 0, -1, false, clipboard_lines())
-  end
+  FUNCTION.view_line_visual = FUNCTION.view_line
 
   return FUNCTION
 end

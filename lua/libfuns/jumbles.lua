@@ -1,7 +1,7 @@
 do
   local FUNCTION = {}
 
-  FUNCTION.wrap_jumble = function()
+  FUNCTION.jumble_wrap = function()
     local new_state = not vim.o.wrap
 
     vim.o.wrap = new_state
@@ -13,7 +13,7 @@ do
     end
   end
 
-  FUNCTION.number_jumble = function()
+  FUNCTION.jumble_number = function()
     vim.opt.relativenumber = not vim.opt.relativenumber:get()
   end
 

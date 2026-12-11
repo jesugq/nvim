@@ -79,7 +79,7 @@ do
     FUNCTION.copy(string.format('%s:%d', path, line), path_contexts[context].description .. ' line')
   end
 
-  FUNCTION.copy_visual_line = function(context)
+  FUNCTION.copy_line_visual = function(context)
     local path = path_contexts[context].filename()
     local start_line = vim.fn.line('v')
     local end_line = vim.fn.line('.')

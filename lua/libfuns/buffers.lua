@@ -1,48 +1,30 @@
 do
   local FUNCTION = {}
 
-  FUNCTION.buffer_random = function(path)
-    local full_path = vim.fn.expand(path)
-    local buffered_files = {}
-    local uv = vim.uv or vim.loop
-    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted then
-        local name = vim.api.nvim_buf_get_name(buf)
-        if name ~= '' then
-          local normalized = uv.fs_realpath(name) or vim.fs.normalize(vim.fn.fnamemodify(name, ':p'))
-          buffered_files[normalized] = true
-        end
-      end
+  local function clipboard_lines()
+    local lines = vim.fn.getreg('+', 1, true)
+    if type(lines) ~= 'table' or #lines == 0 then
+      lines = vim.fn.getreg('"', 1, true)
     end
 
-    local files = {}
-    for name, type in vim.fs.dir(full_path) do
-      if type == 'file' then
-        local file = vim.fs.joinpath(full_path, name)
-        local normalized = uv.fs_realpath(file) or vim.fs.normalize(vim.fn.fnamemodify(file, ':p'))
-        if not buffered_files[normalized] then
-          table.insert(files, file)
-        end
-      end
+    if type(lines) ~= 'table' or #lines == 0 then
+      return { '' }
     end
 
-    if #files == 0 then
-      return
-    end
+    return lines
+  end
 
-    math.randomseed((vim.uv or vim.loop).hrtime())
-    local file = files[math.random(#files)]
+  FUNCTION.buffer_delete = function()
+    vim.cmd('normal! ggVGD')
+  end
 
-    local prev_buffer = vim.api.nvim_get_current_buf()
-    vim.cmd('edit ' .. vim.fn.fnameescape(file))
-    local next_buffer = vim.api.nvim_get_current_buf()
+  FUNCTION.buffer_yank = function()
+    vim.cmd('normal! ggVGY')
+  end
 
-    local prev_valid = vim.api.nvim_buf_is_valid(prev_buffer)
-    local prev_unique = prev_buffer ~= next_buffer
-
-    if prev_valid and prev_unique then
-      pcall(Snacks.bufdelete.delete, { buf = prev_buffer, })
-    end
+  FUNCTION.buffer_new = function()
+    vim.cmd('enew')
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, clipboard_lines())
   end
 
   FUNCTION.buffer_wrap = function()

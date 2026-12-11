@@ -3,7 +3,6 @@ do
 
   local last_base
   local last_commit
-  local last_diff
   local checkout_diff
   local open_checkout
 
@@ -21,15 +20,14 @@ do
   local function notify_harvest(kind, path)
     local shown = (path == nil or path == '') and last_commit or (last_commit .. ':' .. path)
     vim.notify(string.format('Harvested %s: %s', kind, shown), vim.log.levels.INFO, {
-      id = 'harvest_path',
-      title = 'Harvest Path',
+      id = 'hunk_path',
+      title = 'Hunk Path',
     })
   end
 
   local function show_diff(lines, base, commit)
     last_base = base
     last_commit = commit
-    last_diff = vim.deepcopy(lines)
     if open_checkout(lines, checkout_diff(commit)) == nil then
       return
     end
@@ -368,7 +366,7 @@ do
     local ok, err = pcall(vim.cmd, { cmd = 'edit', args = { path } })
     vim.o.swapfile = previous
     if not ok then
-      vim.notify(tostring(err), vim.log.levels.ERROR, { title = 'Harvest' })
+      vim.notify(tostring(err), vim.log.levels.ERROR, { title = 'Hunk' })
       return false
     end
 
@@ -393,7 +391,7 @@ do
       and vim.api.nvim_buf_is_loaded(existing)
       and vim.uv.fs_stat(path) ~= nil
     if not loaded and vim.fn.writefile(lines, path) ~= 0 then
-      vim.notify('Could not write ' .. path, vim.log.levels.ERROR, { title = 'Harvest' })
+      vim.notify('Could not write ' .. path, vim.log.levels.ERROR, { title = 'Hunk' })
       return nil
     end
 
@@ -531,28 +529,6 @@ do
 
     local raw, start_line, end_line = parse_path(info)
     open_kind(git_path(raw), start_line, end_line)
-  end
-
-  FUNCTION.hunk_dd = function()
-    vim.cmd('enew')
-  end
-
-  FUNCTION.hunk_yy = function()
-    if not last_base or not last_diff then
-      vim.notify('No compare to yank', vim.log.levels.WARN, { title = 'git diff' })
-      return
-    end
-
-    local lines = last_diff
-    if #lines == 0 then
-      lines = { '' }
-    end
-
-    if open_checkout(lines, checkout_diff(last_commit)) == nil then
-      return
-    end
-    vim.bo.filetype = 'diff'
-    vim.api.nvim_win_set_cursor(0, { 1, 0 })
   end
 
   return FUNCTION
